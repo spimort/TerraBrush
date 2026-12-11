@@ -12,7 +12,7 @@ using namespace godot;
 void AngleRangeSelector::_bind_methods() {
     ClassDB::bind_method(D_METHOD("get_rangeValue"), &AngleRangeSelector::get_rangeValue);
     ClassDB::bind_method(D_METHOD("set_rangeValue", "value"), &AngleRangeSelector::set_rangeValue);
-    ADD_PROPERTY(PropertyInfo(Variant::VECTOR2, "value"), "set_rangeValue", "get_rangeValue");
+    ADD_PROPERTY(PropertyInfo(Variant::VECTOR2, "rangeValue"), "set_rangeValue", "get_rangeValue");
 
     ADD_SIGNAL(MethodInfo("rangeValueChanged", PropertyInfo(Variant::VECTOR2, "rangeValue")));
 }
