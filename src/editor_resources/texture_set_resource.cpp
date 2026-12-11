@@ -11,9 +11,9 @@
 using namespace godot;
 
 void TextureSetResource::_bind_methods() {
-    ClassDB::bind_method(D_METHOD("get_name"), &TextureSetResource::get_name);
-    ClassDB::bind_method(D_METHOD("set_name", "value"), &TextureSetResource::set_name);
-    ADD_PROPERTY(PropertyInfo(Variant::STRING, "name"), "set_name", "get_name");
+    ClassDB::bind_method(D_METHOD("get_textureName"), &TextureSetResource::get_name);
+    ClassDB::bind_method(D_METHOD("set_textureName", "value"), &TextureSetResource::set_name);
+    ADD_PROPERTY(PropertyInfo(Variant::STRING, "name"), "set_textureName", "get_textureName");
 
     ClassDB::bind_method(D_METHOD("get_albedoTexture"), &TextureSetResource::get_albedoTexture);
     ClassDB::bind_method(D_METHOD("set_albedoTexture", "value"), &TextureSetResource::set_albedoTexture);
