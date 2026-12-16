@@ -10,6 +10,7 @@ const StringName SettingContants::SmoothingMultiplier() { return "terraBrush/bru
 const StringName SettingContants::IconsColor() { return "terraBrush/interface/icons_color"; }
 const StringName SettingContants::AutoDetectTextures() { return "terraBrush/interface/auto_detect_textures"; }
 const StringName SettingContants::RampToolSmoothPasses() { return "terraBrush/brushes/ramp_tool_smooth_passes"; }
+const StringName SettingContants::ShowKeybindsOverlay() { return "terraBrush/interface/show_keybinds_overlay"; }
 
 const bool SettingContants::ShowDecalBubbleDefaultValue() { return true; }
 const Color SettingContants::DecalColorDefaultValue() { return Color::html("#244ab580"); }
@@ -19,3 +20,4 @@ const int SettingContants::SmoothingMultiplierDefaultValue() { return 2; }
 const Color SettingContants::IconsColorDefaultValue() { return Color::html("#00151F"); }
 const bool SettingContants::AutoDetectTexturesDefaultValue() { return true; }
 const int SettingContants::RampToolSmoothPassesDefaultValue() { return 2; }
+const bool SettingContants::ShowKeybindsOverlayDefaultValue() { return true; }
