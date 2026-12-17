@@ -21,7 +21,7 @@ KeybindsOverlay::~KeybindsOverlay() {}
 
 void KeybindsOverlay::_ready() {
     Ref<StyleBoxFlat> panelStyle = memnew(StyleBoxFlat);
-    panelStyle->set_bg_color(Color::html("#3a3a3a4b"));
+    panelStyle->set_bg_color(Color::html("#3a3a3a8d"));
     panelStyle->set_corner_radius_all(5);
     set("theme_override_styles/panel", panelStyle);
 
