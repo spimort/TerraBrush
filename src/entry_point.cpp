@@ -19,6 +19,7 @@
 #include "editor_nodes/import_dialog.h"
 #include "editor_nodes/keybind_settings.h"
 #include "editor_nodes/key_listen_dialog.h"
+#include "editor_nodes/keybinds_overlay.h"
 
 #include "editor_resources/foliage_resource.h"
 #include "editor_resources/foliage_definition_resource.h"
@@ -116,6 +117,7 @@ void initialize_terrabrush_module(ModuleInitializationLevel level) {
         GDREGISTER_INTERNAL_CLASS(ToolInfo);
         GDREGISTER_INTERNAL_CLASS(KeybindManager);
         GDREGISTER_INTERNAL_CLASS(UtilsAsyncTextureLoader);
+        GDREGISTER_INTERNAL_CLASS(KeybindsOverlay);
 
         // Resources
         GDREGISTER_CLASS(FoliageResource);

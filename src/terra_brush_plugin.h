@@ -4,7 +4,7 @@
 #include "terra_brush.h"
 #include "terra_brush_editor.h"
 #include "editor_nodes/terrain_control_dock.h"
-#include "misc/utils.h"
+#include "editor_nodes/keybinds_overlay.h"
 
 #include <godot_cpp/classes/editor_plugin.hpp>
 #include <godot_cpp/classes/control.hpp>
@@ -37,12 +37,15 @@ private:
     MenuButton *_terrainMenuButton = nullptr;
     Button *_updateTerrainSettingsButton = nullptr;
     CheckBox *_autoAddZonesCheckbox = nullptr;
+    KeybindsOverlay *_keybindsOverlay = nullptr;
 
     void createCustomSetting(String name, Variant defaultValue, Variant::Type type, PropertyHint hint = PropertyHint::PROPERTY_HINT_NONE, String hintString = "");
     void handleKeyBindings();
     void removeDock();
     void onEditTerrainNode(TerraBrush *terraBrush);
     void addDock();
+    void addKeybindsOverlay();
+    void removeKeybindsOverlay();
     void onExitEditTerrainNode();
     void updateTerrainSettings();
     void updateAutoAddZonesSetting();

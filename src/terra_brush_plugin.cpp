@@ -89,6 +89,7 @@ void TerraBrushPlugin::_enter_tree() {
     createCustomSetting(SettingContants::IconsColor(), SettingContants::IconsColorDefaultValue(), Variant::Type::COLOR);
     createCustomSetting(SettingContants::AutoDetectTextures(), SettingContants::AutoDetectTexturesDefaultValue(), Variant::Type::BOOL);
     createCustomSetting(SettingContants::RampToolSmoothPasses(), SettingContants::RampToolSmoothPassesDefaultValue(), Variant::Type::INT);
+    createCustomSetting(SettingContants::ShowKeybindsOverlay(), SettingContants::ShowKeybindsOverlayDefaultValue(), Variant::Type::BOOL);
 
     _terrainDockContainer = memnew(Control);
     _terrainDockContainer->set_name("Terrain Editor");
@@ -216,6 +217,7 @@ void TerraBrushPlugin::removeDock() {
 
 void TerraBrushPlugin::onEditTerrainNode(TerraBrush *terraBrush) {
     removeDock();
+    removeKeybindsOverlay();
 
     _currentTerraBrushNode = terraBrush;
     if (_terraBrushEditor != nullptr) {
@@ -225,6 +227,7 @@ void TerraBrushPlugin::onEditTerrainNode(TerraBrush *terraBrush) {
     }
 
     addDock();
+    addKeybindsOverlay();
 
     terraBrush->set_meta("_edit_lock_", true);
 }
@@ -290,6 +293,7 @@ void TerraBrushPlugin::addDock() {
 
 void TerraBrushPlugin::onExitEditTerrainNode() {
     removeDock();
+    removeKeybindsOverlay();
 
     if (_currentTerraBrushNode != nullptr) {
         _currentTerraBrushNode->set_meta("_edit_lock_", false);
@@ -646,4 +650,20 @@ float TerraBrushPlugin::getTerrainHeightForPosition(int zoneSize, int x, int y, 
     }
 
     return height;
+}
+
+void TerraBrushPlugin::addKeybindsOverlay() {
+    if (!ProjectSettings::get_singleton()->get_setting(SettingContants::ShowKeybindsOverlay(), SettingContants::ShowKeybindsOverlayDefaultValue())) {
+        return;
+    }
+
+    _keybindsOverlay = memnew(KeybindsOverlay);
+    EditorInterface::get_singleton()->get_editor_viewport_3d()->add_child(_keybindsOverlay);
+}
+
+void TerraBrushPlugin::removeKeybindsOverlay() {
+    if (_keybindsOverlay != nullptr) {
+        _keybindsOverlay->queue_free();
+        _keybindsOverlay = nullptr;
+    }
 }
