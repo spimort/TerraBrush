@@ -553,6 +553,13 @@ func _on_redo_button_pressed() -> void:
 > xattr -dr com.apple.quarantine ./addons/terrabrush
 > ```
 
+## Keybinds overlay
+
+TerraBrush comes with a keybinds overlay by default to help you get familiar with the shortcuts.
+If you don't want it, you can turn it off in the project settings (**TerraBrush -> Interface -> Show keybinds overlay**).
+
+This overlay is supposed to be not too much "in your face", so a small font has been set. You can change the font size of the overlay as well in the settings of the project (**TerraBrush -> Interface -> Keybinds overlay font size**)
+
 ## Socials
 
 |Links|
