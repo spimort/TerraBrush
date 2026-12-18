@@ -16,6 +16,7 @@ class SettingContants {
         const static StringName AutoDetectTextures();
         const static StringName RampToolSmoothPasses();
         const static StringName ShowKeybindsOverlay();
+        const static StringName KeybindsOverlayFontSize();
 
         const static bool ShowDecalBubbleDefaultValue();
         const static Color DecalColorDefaultValue();
@@ -26,5 +27,6 @@ class SettingContants {
         const static bool AutoDetectTexturesDefaultValue();
         const static int RampToolSmoothPassesDefaultValue();
         const static bool ShowKeybindsOverlayDefaultValue();
+        const static int KeybindsOverlayFontSizeDefaultValue();
 };
 #endif
