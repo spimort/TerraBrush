@@ -90,6 +90,7 @@ void TerraBrushPlugin::_enter_tree() {
     createCustomSetting(SettingContants::AutoDetectTextures(), SettingContants::AutoDetectTexturesDefaultValue(), Variant::Type::BOOL);
     createCustomSetting(SettingContants::RampToolSmoothPasses(), SettingContants::RampToolSmoothPassesDefaultValue(), Variant::Type::INT);
     createCustomSetting(SettingContants::ShowKeybindsOverlay(), SettingContants::ShowKeybindsOverlayDefaultValue(), Variant::Type::BOOL);
+    createCustomSetting(SettingContants::KeybindsOverlayFontSize(), SettingContants::KeybindsOverlayFontSizeDefaultValue(), Variant::Type::INT);
 
     _terrainDockContainer = memnew(Control);
     _terrainDockContainer->set_name("Terrain Editor");

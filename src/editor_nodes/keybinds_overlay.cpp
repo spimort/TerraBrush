@@ -1,5 +1,6 @@
 #include "keybinds_overlay.h"
 #include "../misc/keybind_manager.h"
+#include "../misc/setting_contants.h"
 
 #include <godot_cpp/classes/margin_container.hpp>
 #include <godot_cpp/classes/panel_container.hpp>
@@ -10,6 +11,7 @@
 #include <godot_cpp/classes/button.hpp>
 #include <godot_cpp/classes/style_box_flat.hpp>
 #include <godot_cpp/classes/font_variation.hpp>
+#include <godot_cpp/classes/project_settings.hpp>
 
 using namespace godot;
 
@@ -20,6 +22,8 @@ KeybindsOverlay::KeybindsOverlay() {}
 KeybindsOverlay::~KeybindsOverlay() {}
 
 void KeybindsOverlay::_ready() {
+    int fontSize = ProjectSettings::get_singleton()->get_setting(SettingContants::KeybindsOverlayFontSize(), SettingContants::KeybindsOverlayFontSizeDefaultValue());
+
     Ref<StyleBoxFlat> panelStyle = memnew(StyleBoxFlat);
     panelStyle->set_bg_color(Color::html("#3a3a3a8d"));
     panelStyle->set_corner_radius_all(5);
@@ -42,13 +46,13 @@ void KeybindsOverlay::_ready() {
 
     Label *headerLabel = memnew(Label);
     headerLabel->set_text("Keybinds");
-    headerLabel->set("theme_override_font_sizes/font_size", 10);
+    headerLabel->set("theme_override_font_sizes/font_size", fontSize);
     headerLabel->set("theme_override_fonts/font", fontVariation);
     gridContainer->add_child(headerLabel);
 
     Label *headerKeyLabel = memnew(Label);
     headerKeyLabel->set_text("Keys");
-    headerKeyLabel->set("theme_override_font_sizes/font_size", 10);
+    headerKeyLabel->set("theme_override_font_sizes/font_size", fontSize);
     headerKeyLabel->set("theme_override_fonts/font", fontVariation);
     headerKeyLabel->set_horizontal_alignment(HorizontalAlignment::HORIZONTAL_ALIGNMENT_RIGHT);
     gridContainer->add_child(headerKeyLabel);
@@ -66,12 +70,12 @@ void KeybindsOverlay::_ready() {
 
         Label *keybindNameLabel = memnew(Label);
         keybindNameLabel->set_text(title);
-        keybindNameLabel->set("theme_override_font_sizes/font_size", 10);
+        keybindNameLabel->set("theme_override_font_sizes/font_size", fontSize);
         gridContainer->add_child(keybindNameLabel);
 
         Label *keybindKeyLabel = memnew(Label);
         keybindKeyLabel->set_text(manager->describeKey(action));
-        keybindKeyLabel->set("theme_override_font_sizes/font_size", 10);
+        keybindKeyLabel->set("theme_override_font_sizes/font_size", fontSize);
         keybindKeyLabel->set_horizontal_alignment(HorizontalAlignment::HORIZONTAL_ALIGNMENT_RIGHT);
         gridContainer->add_child(keybindKeyLabel);
     }
