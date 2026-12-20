@@ -147,6 +147,10 @@ Ref<ShaderMaterial> Utils::createCustomShaderCopy(Ref<ShaderMaterial> customShad
         }
     }
 
+    if (!customShader->get_next_pass().is_null()) {
+        newShader->set_next_pass(customShader->get_next_pass());
+    }
+
     return newShader;
 }
 
